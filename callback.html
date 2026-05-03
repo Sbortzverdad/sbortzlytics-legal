@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>sbortzlytics OAuth callback</title>
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; max-width: 640px; margin: 4rem auto; padding: 0 1.25rem; line-height: 1.6; color: #222; text-align: center; }
+  h1 { color: #fe2c55; }
+  .code { background: #f4f4f4; padding: 1rem; border-radius: 6px; word-break: break-all; font-family: monospace; margin: 1rem 0; }
+  a { color: #fe2c55; }
+</style>
+</head>
+<body>
+<h1>Redirecting...</h1>
+<p>Forwarding the authorization code to your local sbortzlytics app.</p>
+<p>If nothing happens, copy this URL and paste it into the running app:</p>
+<div class="code" id="code"></div>
+<script>
+  const qs = window.location.search;
+  const target = "http://127.0.0.1:8000/callback" + qs;
+  document.getElementById("code").textContent = target;
+  window.location.replace(target);
+</script>
+</body>
+</html>
